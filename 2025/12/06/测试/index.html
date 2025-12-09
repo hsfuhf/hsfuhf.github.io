@@ -7,18 +7,24 @@
 <meta name="full-screen" content="yes">
 <meta name="theme-color" content="#317EFB" />
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=0" name="viewport">
-<meta name="description" content="项目名：世博同学轮腿项目复刻 （方便我根据电路找硬件问题） 硬件设计分析和遇到的问题占位符">
+<meta name="description" content="项目名：世博同学轮腿项目复刻 （方便我根据电路找硬件问题） 硬件设计分析电源部分板子有双电源：  typec输入 5v（VBUS）  2s电池输入7.4v （VBAT - VIN）   在VBUS -&gt; VBAT 方向并联两个肖特基二极管 实现单向导通防止电池电流回流到USB（避免反灌到USB）  使用两个肖特基并联的作用是提高额定电流和分摊发热，不过直接用mos管代替更好。  带横线的是负">
 <meta property="og:type" content="article">
 <meta property="og:title" content="轮腿硬件分析（一）">
 <meta property="og:url" content="https://hsfuhf.github.io/2025/12/06/%E6%B5%8B%E8%AF%95/index.html">
 <meta property="og:site_name" content="飞天大四人的个人博客">
-<meta property="og:description" content="项目名：世博同学轮腿项目复刻 （方便我根据电路找硬件问题） 硬件设计分析和遇到的问题占位符">
+<meta property="og:description" content="项目名：世博同学轮腿项目复刻 （方便我根据电路找硬件问题） 硬件设计分析电源部分板子有双电源：  typec输入 5v（VBUS）  2s电池输入7.4v （VBAT - VIN）   在VBUS -&gt; VBAT 方向并联两个肖特基二极管 实现单向导通防止电池电流回流到USB（避免反灌到USB）  使用两个肖特基并联的作用是提高额定电流和分摊发热，不过直接用mos管代替更好。  带横线的是负">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://hsfuhf.github.io/img/404.jpg">
+<meta property="og:image" content="https://hsfuhf.github.io/img/404.jpg">
+<meta property="og:image" content="https://hsfuhf.github.io/img/404.jpg">
+<meta property="og:image" content="https://hsfuhf.github.io/img/404.jpg">
+<meta property="og:image" content="https://hsfuhf.github.io/img/404.jpg">
 <meta property="article:published_time" content="2025-12-06T07:37:27.000Z">
-<meta property="article:modified_time" content="2025-12-06T07:24:30.790Z">
+<meta property="article:modified_time" content="2025-12-09T15:29:07.879Z">
 <meta property="article:author" content="飞天大四人">
 <meta property="article:tag" content="2025">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://hsfuhf.github.io/img/404.jpg">
 
 
 <title >轮腿硬件分析（一）</title>
@@ -64,7 +70,7 @@
 
 <!-- Variable -->
 <script>window.ASYNC_CONFIG = {"hostname":"hsfuhf.github.io","author":"飞天大四人","root":"/","typed_text":null,"theme_version":"2.2.6","theme":{"switch":true,"default":"style-light"},"favicon":{"logo":null,"icon16":"favicon-16x16.png","icon32":"favicon-32x32.png","apple_touch_icon":"apple-touch-icon.png","webmanifest":"/site.webmanifest","visibilitychange":true,"hidden":"failure.ico","show_text":"(/≧▽≦/)咦！又好了！","hide_text":"(●—●)喔哟，崩溃啦！"},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}.","hits":"${hits} results found","hits_time":"${hits} results found in ${time} ms","author":"Post author: ","copyright_link":"Post link: ","copyright_license_title":"Copyright Notice: ","copyright_license_content":"All articles in this blog are licensed under undefined unless otherwise stated.","copy_success":"Copied","copy_failure":"Copy failed","open_read_mode":"Enter reading mode","exit_read_mode":"Exit reading mode","notice_outdate_message":"It has been undefined days since the last update, the content of the article may be outdated.","sticky":"TOP","just":"Just","min":"minutes ago","hour":"hours ago","day":"days ago","month":"months ago"},"swup":false,"plugin":{"flickr_justified_gallery":"https://unpkg.com/flickr-justified-gallery@latest/dist/fjGallery.min.js"},"icons":{"sun":"far fa-sun","moon":"far fa-moon","play":"fas fa-play","email":"far fa-envelope","next":"fas fa-arrow-right","calendar":"far fa-calendar-alt","clock":"far fa-clock","user":"far fa-user","back_top":"fas fa-arrow-up","close":"fas fa-times","search":"fas fa-search","reward":"fas fa-hand-holding-usd","toc_tag":"fas fa-th-list","read":"fas fa-book-reader","arrows":"fas fa-arrows-alt-h","double_arrows":"fas fa-angle-double-down","copy":"fas fa-copy"},"icontype":"font","highlight":{"plugin":"highlighjs","theme":true,"copy":true,"lang":true,"title":"default","height_limit":false},"toc":{"post_title":true},"live_time":{"start_time":"","prefix":"The blog has been lovely to run undefined day"},"danmu":{"enable":false,"el":".trm-banner"}};</script>
-<script id="async-page-config">window.PAGE_CONFIG = {"isPost":true,"isHome":false,"postUpdate":"2025-12-06 15:24:30"};</script>
+<script id="async-page-config">window.PAGE_CONFIG = {"isPost":true,"isHome":false,"postUpdate":"2025-12-09 23:29:07"};</script>
 
 <!-- Theme mode css -->
 <link data-swup-theme rel="stylesheet" href="/css/index.css?v=2.2.6" id="trm-switch-style">
@@ -352,7 +358,30 @@
     <article id="article-container" class="trm-publication">
     <p>项目名：世博同学轮腿项目复刻</p>
 <p>（方便我根据电路找硬件问题）</p>
-<h1 id="硬件设计分析和遇到的问题"><a href="#硬件设计分析和遇到的问题" class="headerlink" title="硬件设计分析和遇到的问题"></a>硬件设计分析和遇到的问题</h1><p>占位符</p>
+<h1 id="硬件设计分析"><a href="#硬件设计分析" class="headerlink" title="硬件设计分析"></a>硬件设计分析</h1><h2 id="电源部分"><a href="#电源部分" class="headerlink" title="电源部分"></a>电源部分</h2><p>板子有双电源：</p>
+<ul>
+<li><p>typec输入 5v（VBUS）<br><img src="/../assets/images/posts/%E6%B5%8B%E8%AF%95/usb.png" alt="USB"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p>
+</li>
+<li><p>2s电池输入7.4v （VBAT - VIN）<br><img src="/../assets/images/posts/%E6%B5%8B%E8%AF%95/1765292387613.png" alt="电池"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p>
+</li>
+</ul>
+<p>在VBUS -&gt; VBAT 方向并联两个肖特基二极管 实现单向导通防止电池电流回流到USB（避免反灌到USB）</p>
+<blockquote>
+<p>使用两个肖特基并联的作用是提高额定电流和分摊发热，不过直接用mos管代替更好。</p>
+<p><img src="/../assets/images/posts/%E6%B5%8B%E8%AF%95/%E8%82%96%E7%89%B9%E5%9F%BA.png" alt="二极管"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p>
+<p>带横线的是负极</p>
+</blockquote>
+<h2 id="开关控制电池充电和放电"><a href="#开关控制电池充电和放电" class="headerlink" title="开关控制电池充电和放电"></a>开关控制电池充电和放电</h2><p>上拨断电，但是不影响充电 </p>
+<ul>
+<li>VBAT<br>下拨上电，电池放电优先级高于电池充电（usb）（待测）</li>
+<li>VBAT-&gt;VIN（满电时7.4v</li>
+</ul>
+<p><img src="/../assets/images/posts/%E6%B5%8B%E8%AF%95/1765293621416.png" alt="1765293621416"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p>
+<h2 id="ap63202-电压转换v"><a href="#ap63202-电压转换v" class="headerlink" title="ap63202 电压转换v"></a>ap63202 电压转换v</h2><p>vin - 3V3</p>
+<blockquote>
+<p>博主测电压时表笔把vin和3v3引脚短接了导致芯片直接烧了，不要学</p>
+</blockquote>
+<p><img src="/../assets/images/posts/%E6%B5%8B%E8%AF%95/ap63202wu-7.png" alt="ap63202wu-7"  data-tag='post-image' onload='this.onload=null;this.style.opacity=1;' loading="lazy" onerror='this.onerror=null;this.src="/img/404.jpg"'></p>
 
 </article>
     
